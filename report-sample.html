@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Sample ThreatReady candidate assessment report — see exactly what a hiring manager receives after a candidate completes a scenario. Fictional candidate, real format.">
+<meta name="robots" content="index, follow">
+<title>Sample Candidate Report — ThreatReady</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Cpath d='M16 6 L24 10 V17 C24 22 20.5 25.5 16 27 C11.5 25.5 8 22 8 17 V10 Z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+(function(){try{var s=localStorage.getItem('tr-theme');var t=s||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<link rel="stylesheet" href="legal.css">
+<style>
+/* Report-specific styling */
+.rbanner{background:linear-gradient(135deg,var(--primary) 0%,#a855f7 100%);color:#fff;padding:14px 0;text-align:center;font-size:.875rem;font-weight:500}
+.rbanner a{color:#fff;text-decoration:underline;font-weight:600}
+.rwrap{max-width:920px;margin:0 auto;padding:40px 24px 64px}
+.rhead{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:32px;margin-bottom:24px;box-shadow:var(--shadow-md)}
+.rhead-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--border-2)}
+.rcandid{display:flex;gap:16px;align-items:center}
+.ravatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--primary) 0%,#a855f7 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem;flex-shrink:0}
+.rcname{font-size:1.25rem;font-weight:700;color:var(--text);margin-bottom:2px}
+.rcmeta{font-size:.875rem;color:var(--text-2)}
+.rcmeta span{margin-right:12px}
+.rlogo-org{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--bg-subtle);border-radius:var(--r-sm);border:1px solid var(--border-2)}
+.rlogo-org-i{width:28px;height:28px;border-radius:6px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem}
+.rlogo-org-t{font-size:.8125rem}
+.rlogo-org-t strong{display:block;color:var(--text);font-weight:600}
+.rlogo-org-t span{color:var(--text-3);font-size:.75rem}
+
+/* Score summary */
+.rsumm{display:grid;grid-template-columns:1fr 2fr;gap:24px;align-items:center}
+@media (max-width:720px){.rsumm{grid-template-columns:1fr}}
+.roverall{text-align:center;padding:20px;background:var(--bg-subtle);border-radius:var(--r-md)}
+.rover-score{font-size:3.5rem;font-weight:800;line-height:1;color:var(--primary);letter-spacing:-.03em}
+.rover-max{font-size:1.25rem;color:var(--text-3);font-weight:500}
+.rover-label{font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3);margin-top:8px}
+.rover-rec{display:inline-block;margin-top:12px;padding:4px 12px;border-radius:var(--r-full);font-size:.8125rem;font-weight:600}
+.rover-rec.hire{background:#ecfdf5;color:#059669}
+.rover-rec.maybe{background:#fef3c7;color:#d97706}
+.rover-rec.pass{background:#fef2f2;color:#dc2626}
+.rbars{display:flex;flex-direction:column;gap:14px}
+.rbar{display:grid;grid-template-columns:140px 1fr 70px;align-items:center;gap:12px;font-size:.875rem}
+@media (max-width:720px){.rbar{grid-template-columns:1fr;gap:4px}}
+.rbar-l{font-weight:600;color:var(--text)}
+.rbar-l small{display:block;font-weight:400;color:var(--text-3);font-size:.75rem}
+.rbar-t{height:8px;background:var(--bg-alt);border-radius:999px;overflow:hidden;position:relative}
+.rbar-f{height:100%;background:linear-gradient(90deg,var(--primary) 0%,#a855f7 100%);border-radius:999px;transition:width .6s ease}
+.rbar-v{font-family:var(--mono);font-weight:700;color:var(--text);text-align:right;font-size:.9375rem}
+.rbar-v small{color:var(--text-3);font-weight:500}
+
+/* Meta grid */
+.rmeta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+@media (max-width:720px){.rmeta-grid{grid-template-columns:repeat(2,1fr)}}
+.rmeta-cell{padding:12px 14px;background:var(--bg-subtle);border-radius:var(--r-sm);font-size:.8125rem}
+.rmeta-cell .l{color:var(--text-3);font-weight:500;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.rmeta-cell .v{color:var(--text);font-weight:600}
+
+/* Section cards */
+.rsec{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;margin-bottom:20px;box-shadow:var(--shadow-sm)}
+.rsec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border-2);flex-wrap:wrap;gap:10px}
+.rsec-h h2{font-size:1.125rem;font-weight:700;color:var(--text);margin:0}
+.rsec-h .eyebrow{margin:0;font-size:.7rem}
+
+/* Scenario diagram */
+.rscen-info{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.rscen-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;background:var(--primary-whisper);border:1px solid var(--primary-subtle);border-radius:var(--r-full);font-size:.75rem;font-weight:500;color:var(--primary)}
+.rscen-chip.mitre{background:var(--bg-subtle);color:var(--text-2);border-color:var(--border);font-family:var(--mono);font-size:.7rem}
+.rarch{background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--r-md);padding:24px;margin:16px 0}
+.rarch svg{width:100%;height:auto;max-width:640px;margin:0 auto;display:block}
+.rnar{font-size:.9375rem;line-height:1.65;color:var(--text-2);padding:14px 16px;background:var(--primary-whisper);border-left:3px solid var(--primary);border-radius:0 var(--r-sm) var(--r-sm) 0;margin-top:16px}
+.rnar strong{color:var(--primary);display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+
+/* Q&A */
+.rqa{border-top:1px solid var(--border-2);padding-top:20px;margin-top:4px}
+.rqa:first-child{border-top:none;padding-top:0}
+.rqa-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.rqn{font-size:.75rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.1em;font-family:var(--mono)}
+.rqt{font-size:1rem;font-weight:600;color:var(--text);line-height:1.5;margin-bottom:16px}
+.rqt code{background:var(--bg-alt);padding:2px 6px;border-radius:4px;font-family:var(--mono);font-size:.85em;color:var(--primary-hover)}
+
+.rans-wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media (max-width:720px){.rans-wrap{grid-template-columns:1fr}}
+.rans{border:1px solid var(--border);border-radius:var(--r-md);padding:16px;background:var(--bg-subtle)}
+.rans.model{background:var(--primary-whisper);border-color:var(--primary-subtle)}
+.rans-l{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-3);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.rans.model .rans-l{color:var(--primary)}
+.rans-l svg{width:14px;height:14px}
+.rans-t{font-size:.875rem;line-height:1.55;color:var(--text-2);white-space:pre-wrap}
+
+.rqscore{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.rqscore-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:var(--r-full);font-size:.75rem;font-weight:600;border:1px solid var(--border);font-family:var(--mono)}
+.rqscore-chip.good{background:#ecfdf5;color:#059669;border-color:#a7f3d0}
+.rqscore-chip.mid{background:#fef3c7;color:#d97706;border-color:#fde68a}
+.rqscore-chip.weak{background:#fef2f2;color:#dc2626;border-color:#fecaca}
+
+.rfeedback{font-size:.875rem;line-height:1.6;color:var(--text-2);padding:12px 14px;background:var(--bg-subtle);border-radius:var(--r-sm);margin-top:12px;border-left:2px solid var(--border)}
+.rfeedback strong{color:var(--text);font-weight:600}
+
+/* Radar chart (simple CSS/SVG) */
+.rradar-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+@media (max-width:720px){.rradar-wrap{grid-template-columns:1fr}}
+.rradar-svg{max-width:320px;margin:0 auto;display:block}
+.rradar-legend{display:flex;flex-direction:column;gap:10px}
+.rradar-item{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--bg-subtle);border-radius:var(--r-sm);font-size:.875rem}
+.rradar-item strong{color:var(--text)}
+.rradar-item span{font-family:var(--mono);font-weight:700;color:var(--primary)}
+
+/* Integrity */
+.rintl{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media (max-width:720px){.rintl{grid-template-columns:1fr}}
+.rintl-i{display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--text-2);padding:10px 14px;background:var(--bg-subtle);border-radius:var(--r-sm)}
+.rintl-i svg{width:16px;height:16px;color:var(--success);flex-shrink:0}
+.rintl-i strong{color:var(--text);font-weight:500}
+
+/* Summary & recommendation */
+.rfin{background:linear-gradient(135deg,var(--primary-whisper) 0%,var(--surface) 100%);border:1.5px solid var(--primary-subtle);border-radius:var(--r-lg);padding:28px;margin-bottom:20px}
+.rfin h2{margin-top:0}
+.rfin-rec{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);margin:16px 0;box-shadow:var(--shadow-sm)}
+.rfin-rec-i{width:44px;height:44px;border-radius:50%;background:#ecfdf5;color:#059669;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rfin-rec-i svg{width:24px;height:24px}
+.rfin-rec-t strong{display:block;font-size:1rem;color:var(--text);font-weight:700;margin-bottom:2px}
+.rfin-rec-t span{font-size:.875rem;color:var(--text-2)}
+.rfin-s{font-size:.9375rem;line-height:1.65;color:var(--text-2)}
+.rfin-s strong{color:var(--text);font-weight:600}
+.rfin-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+@media (max-width:720px){.rfin-split{grid-template-columns:1fr}}
+.rfin-col h4{font-size:.875rem;font-weight:700;color:var(--text);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.rfin-col ul{list-style:none;padding:0;font-size:.875rem;line-height:1.55;color:var(--text-2)}
+.rfin-col li{padding:6px 0 6px 22px;position:relative}
+.rfin-col li::before{position:absolute;left:0;top:6px;font-weight:700}
+.rfin-col.strong li::before{content:'✓';color:var(--success)}
+.rfin-col.growth li::before{content:'↗';color:var(--warning)}
+
+/* Actions */
+.ractions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+
+/* Audit footer */
+.raudit{background:var(--bg-subtle);border:1px dashed var(--border);border-radius:var(--r-md);padding:18px 20px;font-size:.8125rem;color:var(--text-3);line-height:1.6;margin-top:16px}
+.raudit strong{color:var(--text);display:block;margin-bottom:6px;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+.raudit-row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:4px 0}
+.raudit-row span:first-child{color:var(--text-2);font-weight:500}
+.raudit-row span:last-child{font-family:var(--mono);color:var(--text-3)}
+
+/* Proctoring artifacts */
+.rcandid-wrap{display:flex;gap:18px;align-items:flex-start}
+.rcandid-photo{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ede9fe 0%,#c4b5fd 100%);flex-shrink:0;overflow:hidden;border:3px solid var(--surface);box-shadow:0 2px 12px rgba(124,58,237,.15);position:relative}
+.rcandid-photo svg{width:100%;height:100%;display:block}
+.rcandid-photo::after{content:'';position:absolute;bottom:0;right:0;width:22px;height:22px;border-radius:50%;background:var(--success);border:3px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.rcandid-photo .cap{position:absolute;bottom:2px;right:2px;width:16px;height:16px;color:#fff;z-index:2}
+.rcandid-ids{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.rcandid-id{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;background:var(--bg-subtle);border:1px solid var(--border);border-radius:var(--r-full);font-size:.7rem;color:var(--text-3);font-family:var(--mono)}
+.rcandid-id svg{width:11px;height:11px}
+
+/* Expanded time/duration block */
+.rtime{display:flex;gap:14px;margin-top:12px;padding:10px 14px;background:var(--bg-subtle);border:1px solid var(--border-2);border-radius:var(--r-sm);font-size:.8125rem;flex-wrap:wrap}
+.rtime-item{display:flex;flex-direction:column;gap:2px}
+.rtime-item .l{font-size:.6875rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.08em}
+.rtime-item .v{color:var(--text);font-family:var(--mono);font-weight:600}
+.rtime-sep{width:1px;background:var(--border);align-self:stretch}
+@media (max-width:640px){.rtime-sep{display:none}}
+
+/* Session recording */
+.rrec{margin-top:14px}
+.rrec-player{position:relative;background:#0a0612;border-radius:var(--r-md);overflow:hidden;aspect-ratio:16/9;max-width:520px;margin:0 auto;box-shadow:0 12px 40px -8px rgba(0,0,0,.35);border:1px solid #1e1a2c}
+.rrec-player::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(124,58,237,.12) 0%,transparent 70%);pointer-events:none}
+.rrec-thumb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.rrec-play{width:64px;height:64px;border-radius:50%;background:rgba(124,58,237,.95);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(124,58,237,.5),0 0 0 6px rgba(124,58,237,.15);transition:all .2s ease;border:none}
+.rrec-play:hover{transform:scale(1.08);background:rgba(124,58,237,1);box-shadow:0 12px 32px rgba(124,58,237,.7),0 0 0 8px rgba(124,58,237,.2)}
+.rrec-play svg{width:26px;height:26px;margin-left:3px}
+.rrec-thumb-lbl{color:#ece9f4;font-size:.875rem;font-family:var(--mono);text-align:center;padding:0 20px}
+.rrec-thumb-lbl small{display:block;color:#7a7688;font-size:.75rem;margin-top:4px}
+.rrec-ctl{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6));color:#ece9f4;font-size:.75rem;font-family:var(--mono)}
+.rrec-ctl-bar{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:2px;overflow:hidden}
+.rrec-ctl-bar::after{content:'';display:block;width:0%;height:100%;background:var(--primary);border-radius:2px}
+.rrec-badge{position:absolute;top:12px;left:12px;padding:4px 10px;background:rgba(239,68,68,.95);color:#fff;border-radius:var(--r-full);font-size:.7rem;font-weight:700;font-family:var(--mono);display:flex;align-items:center;gap:6px;letter-spacing:.05em}
+.rrec-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse-rec 1.4s ease-in-out infinite}
+@keyframes pulse-rec{0%,100%{opacity:1}50%{opacity:.4}}
+
+.rrec-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;max-width:520px;margin-left:auto;margin-right:auto}
+@media (max-width:640px){.rrec-meta{grid-template-columns:1fr}}
+.rrec-mcell{padding:10px 12px;background:var(--bg-subtle);border:1px solid var(--border-2);border-radius:var(--r-sm);font-size:.75rem}
+.rrec-mcell .l{color:var(--text-3);font-weight:500;font-size:.6875rem;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.rrec-mcell .v{color:var(--text);font-weight:600;font-family:var(--mono)}
+
+.rrec-access{margin-top:16px;padding:12px 16px;background:var(--primary-whisper);border:1px solid var(--primary-subtle);border-radius:var(--r-sm);font-size:.8125rem;color:var(--text-2);line-height:1.5;display:flex;gap:10px;align-items:flex-start}
+.rrec-access svg{width:16px;height:16px;color:var(--primary);flex-shrink:0;margin-top:2px}
+.rrec-access strong{color:var(--text)}
+
+/* Resume block */
+.rdocs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:640px){.rdocs{grid-template-columns:1fr}}
+.rdoc{display:flex;gap:12px;align-items:center;padding:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);transition:all .15s ease;text-decoration:none}
+.rdoc:hover{border-color:var(--primary);box-shadow:var(--shadow-sm);text-decoration:none;transform:translateY(-1px)}
+.rdoc-ic{width:40px;height:40px;border-radius:8px;background:var(--primary-subtle);color:var(--primary);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rdoc-ic svg{width:20px;height:20px}
+.rdoc-t{flex:1;min-width:0}
+.rdoc-t strong{display:block;font-size:.875rem;color:var(--text);font-weight:600;margin-bottom:2px}
+.rdoc-t span{font-size:.75rem;color:var(--text-3);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdoc-go{color:var(--text-3);flex-shrink:0}
+.rdoc-go svg{width:16px;height:16px}
+
+/* Access control notice */
+.raccess{background:var(--surface);border:1.5px solid var(--primary-subtle);border-radius:var(--r-md);padding:16px 18px;margin-top:14px;display:flex;gap:12px;align-items:flex-start;font-size:.8125rem;line-height:1.55;color:var(--text-2)}
+.raccess-ic{width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.raccess-ic svg{width:16px;height:16px}
+.raccess strong{color:var(--text);display:block;margin-bottom:2px;font-size:.875rem;font-weight:600}
+
+/* Snapshot timeline in recording section */
+.rsnaps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+@media (max-width:640px){.rsnaps{grid-template-columns:repeat(3,1fr)}}
+.rsnap{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#1a1a2e 0%,#16213e 100%);border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.rsnap svg{width:50%;height:50%;color:rgba(255,255,255,.25)}
+.rsnap-t{position:absolute;bottom:4px;left:4px;right:4px;font-family:var(--mono);font-size:.625rem;color:#ece9f4;background:rgba(0,0,0,.7);padding:1px 4px;border-radius:3px;text-align:center}
+</style>
+</head>
+<body>
+
+<!-- Public-sample banner -->
+<div class="rbanner">
+📄 This is a <strong>sample report</strong> with a fictional candidate — the exact format hiring managers receive. <a href="pilot.html">Start a free pilot</a> to generate real ones.
+</div>
+
+<nav class="lnav">
+<div class="lnav-c">
+<div class="brand-stack">
+<a href="index.html" class="logo">
+<span class="logo-i"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 L20 6 V13 C20 17 16.5 20 12 21 C7.5 20 4 17 4 13 V6 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+ThreatReady<span class="dot">.</span>io
+</a>
+<a href="https://aerovanttech.com/" target="_blank" rel="noopener" class="brand-tag" aria-label="Visit Aerovant Technologies"><span class="brand-tag-pre">By</span> AEROVANT TECHNOLOGIES</a>
+</div>
+<div class="lnav-r">
+<button class="theme-tog" id="themeTog" aria-label="Toggle dark mode" title="Toggle dark mode">
+<svg class="sun-i" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+<svg class="moon-i" viewBox="0 0 24 24" fill="none"><path d="M21 12.79A9 9 0 1 1 11.21 3A7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<a href="index.html" class="back"><svg viewBox="0 0 24 24" fill="none"><path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to home</a>
+</div>
+</div>
+</nav>
+
+<div class="rwrap">
+
+<!-- ===== HEADER: Candidate + Overall Score ===== -->
+<div class="rhead">
+<div class="rhead-top">
+<div class="rcandid-wrap">
+<div class="rcandid-photo" title="Identity-verified headshot captured at session start">
+<!-- Representative silhouette. Real reports show the webcam frame from session start, timestamped. -->
+<svg viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+<rect width="72" height="72" fill="#ede9fe"/>
+<circle cx="36" cy="30" r="13" fill="#a78bfa"/>
+<path d="M8 72 C8 54 20 46 36 46 C52 46 64 54 64 72 Z" fill="#a78bfa"/>
+</svg>
+<svg class="cap" viewBox="0 0 24 24" fill="none"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z" fill="currentColor"/><circle cx="12" cy="13" r="4" fill="#fff"/></svg>
+</div>
+<div style="flex:1">
+<div class="rcname">Priya Ramanathan <span style="font-weight:400;color:var(--text-3);font-size:.875rem">(sample)</span></div>
+<div class="rcmeta">
+<span>📧 priya.r@example.com</span>
+<span>🎯 Cloud Security · Intermediate</span>
+</div>
+<div class="rcandid-ids">
+<span class="rcandid-id"><svg viewBox="0 0 24 24" fill="none"><path d="M20 7L9 18l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ID verified</span>
+<span class="rcandid-id"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>Webcam active throughout</span>
+<span class="rcandid-id"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Screen recorded</span>
+</div>
+</div>
+</div>
+<div class="rlogo-org">
+<div class="rlogo-org-i">NW</div>
+<div class="rlogo-org-t">
+<strong>Northwind Security</strong>
+<span>Assessment for: Senior Cloud Security Engineer</span>
+</div>
+</div>
+</div>
+
+<div class="rsumm">
+<div class="roverall">
+<div class="rover-score">78<span class="rover-max">/100</span></div>
+<div class="rover-label">Overall Score</div>
+<span class="rover-rec hire">✓ Recommended for next round</span>
+</div>
+<div class="rbars">
+<div class="rbar">
+<div class="rbar-l">Technical Depth<small>Weight: 40%</small></div>
+<div class="rbar-t"><div class="rbar-f" style="width:82%"></div></div>
+<div class="rbar-v">8.2<small>/10</small></div>
+</div>
+<div class="rbar">
+<div class="rbar-l">Communication<small>Weight: 30%</small></div>
+<div class="rbar-t"><div class="rbar-f" style="width:72%"></div></div>
+<div class="rbar-v">7.2<small>/10</small></div>
+</div>
+<div class="rbar">
+<div class="rbar-l">Decision-Making<small>Weight: 30%</small></div>
+<div class="rbar-t"><div class="rbar-f" style="width:75%"></div></div>
+<div class="rbar-v">7.5<small>/10</small></div>
+</div>
+</div>
+</div>
+
+<div class="rtime">
+<div class="rtime-item"><span class="l">Session started</span><span class="v">Apr 18, 2026 · 14:04:52 IST</span></div>
+<div class="rtime-sep"></div>
+<div class="rtime-item"><span class="l">Session ended</span><span class="v">Apr 18, 2026 · 14:32:10 IST</span></div>
+<div class="rtime-sep"></div>
+<div class="rtime-item"><span class="l">Duration</span><span class="v">27 min 18 sec</span></div>
+<div class="rtime-sep"></div>
+<div class="rtime-item"><span class="l">Percentile</span><span class="v">Top 23%</span></div>
+<div class="rtime-sep"></div>
+<div class="rtime-item"><span class="l">Badge earned</span><span class="v">🥈 Silver</span></div>
+</div>
+
+<!-- Resume + LinkedIn -->
+<div class="rdocs">
+<a href="#" class="rdoc" onclick="return false" aria-label="Candidate resume (requires authenticated access)">
+<div class="rdoc-ic"><svg viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 2v6h6M9 13h6M9 17h6M9 9h2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="rdoc-t"><strong>Candidate resume</strong><span>priya-ramanathan-resume.pdf · 312 KB</span></div>
+<span class="rdoc-go"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+</a>
+<a href="#" class="rdoc" onclick="return false" aria-label="Candidate LinkedIn profile">
+<div class="rdoc-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zM8.34 17V10H6v7h2.34zM7.17 8.97a1.36 1.36 0 100-2.72 1.36 1.36 0 000 2.72zM18 17v-3.82c0-2.12-1.14-3.1-2.65-3.1-1.22 0-1.77.67-2.07 1.15V10H10.93c.03.66 0 7 0 7h2.35v-3.91c0-.21.01-.42.08-.57.17-.42.56-.86 1.22-.86.86 0 1.2.66 1.2 1.62V17H18z"/></svg></div>
+<div class="rdoc-t"><strong>LinkedIn profile</strong><span>linkedin.com/in/priya-ramanathan-sample</span></div>
+<span class="rdoc-go"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+</a>
+</div>
+
+<!-- Access control notice -->
+<div class="raccess">
+<div class="raccess-ic"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2"/></svg></div>
+<div><strong>Report access is restricted.</strong> This report, the session recording, the resume, and the webcam footage are visible only to the hiring-manager seats on the Northwind Security account. Candidate-facing reports show scores and feedback only — never the recording or resume. Access is logged and retained for 12 months.</div>
+</div>
+</div>
+
+
+<!-- ===== NEW: SESSION RECORDING ===== -->
+<div class="rsec">
+<div class="rsec-h">
+<span class="eyebrow">§1 · Session recording</span>
+<h2>Full proctored session available for playback</h2>
+</div>
+<p style="font-size:.9375rem;color:var(--text-2);line-height:1.6;margin-bottom:8px">Every ThreatReady assessment is recorded end-to-end with webcam + screen + audio. Recordings are available to hiring-manager seats on this account and can be replayed in-browser or requested as a signed download link.</p>
+
+<div class="rrec">
+<div class="rrec-player">
+<div class="rrec-badge">REC 27:18</div>
+<div class="rrec-thumb">
+<button class="rrec-play" aria-label="Play session recording" onclick="alert('In production: launches the in-browser player with authenticated streaming. Demo link is disabled in this public sample.')">
+<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+</button>
+<div class="rrec-thumb-lbl">Proctored session recording<small>Click play to review · 27 min 18 sec · 1080p</small></div>
+</div>
+<div class="rrec-ctl">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+<span>00:00</span>
+<div class="rrec-ctl-bar"></div>
+<span>27:18</span>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 3h6v6M21 3l-7 7M9 21H3v-6M3 21l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+</div>
+
+<div class="rrec-meta">
+<div class="rrec-mcell"><div class="l">Recording ID</div><div class="v">rec_01HQWX93Y2N6K4T</div></div>
+<div class="rrec-mcell"><div class="l">Streams captured</div><div class="v">Webcam · Screen · Audio</div></div>
+<div class="rrec-mcell"><div class="l">Resolution · bitrate</div><div class="v">1920×1080 · 2.5 Mbps</div></div>
+</div>
+
+<!-- Timeline snapshots -->
+<p style="font-size:.75rem;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-top:22px;margin-bottom:8px">Timeline snapshots (auto-captured at each question)</p>
+<div class="rsnaps">
+<div class="rsnap"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg><div class="rsnap-t">Q1 · 14:06</div></div>
+<div class="rsnap"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg><div class="rsnap-t">Q2 · 14:11</div></div>
+<div class="rsnap"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg><div class="rsnap-t">Q3 · 14:17</div></div>
+<div class="rsnap"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg><div class="rsnap-t">Q4 · 14:23</div></div>
+<div class="rsnap"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg><div class="rsnap-t">Q5 · 14:29</div></div>
+</div>
+
+<div class="rrec-access">
+<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="10" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="currentColor" stroke-width="2"/></svg>
+<div><strong>Consent &amp; access.</strong> The candidate explicitly consented to webcam + screen recording before starting, per our <a href="privacy.html">Privacy Policy</a>. Recordings are encrypted at rest, auto-deleted after 90 days unless extended by the hiring account, and never shared outside the account that initiated the assessment. Only HR/hiring seats on the paying account can view.</div>
+</div>
+</div>
+</div>
+
+<!-- ===== SECTION 2: SCENARIO ===== -->
+<div class="rsec">
+<div class="rsec-h">
+<span class="eyebrow">§2 · Scenario context</span>
+<h2>What the candidate faced</h2>
+</div>
+<div class="rscen-info">
+<span class="rscen-chip">Cloud Security</span>
+<span class="rscen-chip">Intermediate · Level 2</span>
+<span class="rscen-chip">Scenario ID: CS-INT-047</span>
+<span class="rscen-chip mitre">T1078 Valid Accounts</span>
+<span class="rscen-chip mitre">T1537 Transfer to Cloud</span>
+<span class="rscen-chip mitre">T1552 Unsecured Credentials</span>
+</div>
+
+<div class="rarch">
+<svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+<!-- title -->
+<text x="300" y="20" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#0f0a1a">AWS Multi-Account Architecture · Production VPC</text>
+<!-- internet -->
+<rect x="20" y="50" width="90" height="40" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="65" y="74" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#7c3aed">Internet</text>
+<!-- API GW -->
+<rect x="170" y="50" width="100" height="40" rx="6" fill="#fff" stroke="#d4d1d9"/>
+<text x="220" y="70" text-anchor="middle" font-family="Inter" font-size="10" font-weight="600" fill="#0f0a1a">API Gateway</text>
+<text x="220" y="83" text-anchor="middle" font-family="Inter" font-size="8" fill="#737383">AWS · us-east-1</text>
+<!-- Lambda -->
+<rect x="330" y="50" width="100" height="40" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
+<text x="380" y="68" text-anchor="middle" font-family="Inter" font-size="10" font-weight="600" fill="#0f0a1a">Lambda: invoice-svc</text>
+<text x="380" y="82" text-anchor="middle" font-family="Inter" font-size="8" fill="#ef4444">⚠ outbound to 45.x.x.x</text>
+<!-- S3 -->
+<rect x="20" y="160" width="90" height="40" rx="6" fill="#fff" stroke="#d4d1d9"/>
+<text x="65" y="178" text-anchor="middle" font-family="Inter" font-size="10" font-weight="600" fill="#0f0a1a">S3 Bucket</text>
+<text x="65" y="192" text-anchor="middle" font-family="Inter" font-size="8" fill="#737383">customer-pii-prod</text>
+<!-- IAM -->
+<rect x="170" y="160" width="100" height="40" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="220" y="178" text-anchor="middle" font-family="Inter" font-size="10" font-weight="600" fill="#0f0a1a">Lambda IAM Role</text>
+<text x="220" y="192" text-anchor="middle" font-family="Inter" font-size="8" fill="#d97706">s3:* + secrets:* (wide)</text>
+<!-- RDS -->
+<rect x="330" y="160" width="100" height="40" rx="6" fill="#fff" stroke="#d4d1d9"/>
+<text x="380" y="178" text-anchor="middle" font-family="Inter" font-size="10" font-weight="600" fill="#0f0a1a">RDS Postgres</text>
+<text x="380" y="192" text-anchor="middle" font-family="Inter" font-size="8" fill="#737383">prod-db · multi-AZ</text>
+<!-- SM -->
+<rect x="470" y="160" width="110" height="40" rx="6" fill="#fff" stroke="#d4d1d9"/>
+<text x="525" y="178" text-anchor="middle" font-family="Inter" font-size="10" font-weight="600" fill="#0f0a1a">Secrets Manager</text>
+<text x="525" y="192" text-anchor="middle" font-family="Inter" font-size="8" fill="#737383">rds-master-creds</text>
+<!-- CT -->
+<rect x="170" y="240" width="100" height="34" rx="6" fill="#f5f3ff" stroke="#7c3aed"/>
+<text x="220" y="261" text-anchor="middle" font-family="Inter" font-size="10" font-weight="600" fill="#7c3aed">CloudTrail (enabled)</text>
+<!-- connections -->
+<path d="M110 70 L170 70" stroke="#737383" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+<path d="M270 70 L330 70" stroke="#737383" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+<path d="M380 90 L380 160" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#arrR)"/>
+<path d="M330 180 L270 180" stroke="#737383" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+<path d="M170 180 L110 180" stroke="#737383" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+<path d="M430 180 L470 180" stroke="#737383" stroke-width="1" fill="none" marker-end="url(#arr)"/>
+<defs>
+<marker id="arr" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#737383"/></marker>
+<marker id="arrR" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0,0 L5,3 L0,6 z" fill="#ef4444"/></marker>
+</defs>
+</svg>
+</div>
+
+<div class="rnar">
+<strong>Scenario narrative shown to candidate</strong>
+Your on-call pager fires at 02:14. AWS GuardDuty reports unusual outbound traffic from <code style="font-family:var(--mono)">invoice-svc</code> (a customer-facing Lambda) to <code style="font-family:var(--mono)">45.x.x.x</code>, an IP not in your egress allow-list. The Lambda's execution role carries <code style="font-family:var(--mono)">s3:*</code> and <code style="font-family:var(--mono)">secrets:*</code> — both wider than intended. CloudTrail is enabled. No pages from anyone else. What do you do first?
+</div>
+</div>
+
+<!-- ===== SECTION 3: Q&A TRANSCRIPT ===== -->
+<div class="rsec">
+<div class="rsec-h">
+<span class="eyebrow">§3 · Full transcript · 5 Adaptive Questions</span>
+<h2>Question-by-question breakdown</h2>
+</div>
+
+<!-- Q1 -->
+<div class="rqa">
+<div class="rqa-h">
+<span class="rqn">Question 1 of 5 · Containment</span>
+<div class="rqscore">
+<span class="rqscore-chip good">Tech 8.5</span>
+<span class="rqscore-chip good">Comm 8.0</span>
+<span class="rqscore-chip good">Dec 8.5</span>
+</div>
+</div>
+<div class="rqt">What is your <em>first</em> containment action, and why?</div>
+<div class="rans-wrap">
+<div class="rans">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg>Candidate answer</div>
+<div class="rans-t">I'd revoke the execution role's secrets:* and narrow s3:* to the specific bucket — immediately, before investigating anything else. The Lambda is actively calling an unknown IP so the blast radius is growing every second. I'd do this via IAM policy replacement, not role deletion, so CloudTrail keeps logging and I don't break my forensic trail. Only after that would I pull the Lambda's recent invocation logs.</div>
+</div>
+<div class="rans model">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Model answer</div>
+<div class="rans-t">Revoke the Lambda's IAM permissions via policy replacement (not role deletion) — specifically remove secrets:* and scope s3:* to the single bucket. Speed over precision. Do not delete the role — you need the audit trail. Then pull CloudTrail events for that role's principal within the last 4 hours.</div>
+</div>
+</div>
+<div class="rfeedback">
+<strong>Evaluator note:</strong> Excellent prioritization. Candidate correctly distinguished policy replacement from role deletion — a nuance most junior engineers miss because they conflate "revoke" with "delete." Explicit reasoning about preserving CloudTrail for forensics is exactly the senior-level thinking this question tests for.
+</div>
+</div>
+
+<!-- Q2 -->
+<div class="rqa">
+<div class="rqa-h">
+<span class="rqn">Question 2 of 5 · Investigation (adaptive follow-up)</span>
+<div class="rqscore">
+<span class="rqscore-chip good">Tech 8.0</span>
+<span class="rqscore-chip mid">Comm 6.5</span>
+<span class="rqscore-chip good">Dec 7.5</span>
+</div>
+</div>
+<div class="rqt">You pull CloudTrail. Which three events are you looking for first, and what would each tell you?</div>
+<div class="rans-wrap">
+<div class="rans">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg>Candidate answer</div>
+<div class="rans-t">GetSecretValue calls from that role — to know what creds leaked. S3 GetObject or CopyObject from the PII bucket — data exfil scope. AssumeRole events with the role as target — to check lateral movement into other accounts. All filtered to last 4 hours.</div>
+</div>
+<div class="rans model">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Model answer</div>
+<div class="rans-t">1. GetSecretValue — establishes credential exposure scope; each hit is a secret the attacker likely now holds. 2. S3 GetObject / GetObjectAcl on customer-pii-prod — sizes the exfil. Look for unusual User-Agents and source IPs. 3. sts:AssumeRole where RoleArn = this role — checks cross-account blast radius. Bonus: PutBucketPolicy / PutBucketAcl changes, in case the attacker opened S3 publicly as a persistence mechanism.</div>
+</div>
+</div>
+<div class="rfeedback">
+<strong>Evaluator note:</strong> Technical content is strong — all three events identified correctly with correct reasoning. Communication loses a point for terse structure — senior engineers explaining to a non-technical CISO need to frame "why" more explicitly. Missed the bucket-policy-change signal which an advanced candidate would catch.
+</div>
+</div>
+
+<!-- Q3 -->
+<div class="rqa">
+<div class="rqa-h">
+<span class="rqn">Question 3 of 5 · Stakeholder Communication (adaptive follow-up)</span>
+<div class="rqscore">
+<span class="rqscore-chip mid">Tech 7.0</span>
+<span class="rqscore-chip mid">Comm 6.5</span>
+<span class="rqscore-chip good">Dec 7.5</span>
+</div>
+</div>
+<div class="rqt">CloudTrail confirms ~47,000 objects were read from <code>customer-pii-prod</code>. It is 03:10. Who do you page next, and what do you say in the first 60 seconds of that call?</div>
+<div class="rans-wrap">
+<div class="rans">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg>Candidate answer</div>
+<div class="rans-t">I'd call the CISO first. I'd say: we have an active S3 data exfil, roughly 47k PII records, Lambda is contained, forensic trail preserved, I'm about to loop in Legal and the DPO. Need sign-off on customer notification timing under DPDPA 72-hour rule.</div>
+</div>
+<div class="rans model">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Model answer</div>
+<div class="rans-t">Page the CISO or IR lead first (per runbook). First-60-seconds script: (1) Severity — confirmed active incident, PII exposure ~47k records. (2) Current state — Lambda contained, role permissions revoked, CloudTrail preserved. (3) Immediate asks — authorization to engage Legal/DPO, spin up war room, freeze affected bucket writes. (4) 72-hour regulatory clock is running under GDPR Art. 33 and DPDPA §8(6). No speculation about root cause until forensics confirm.</div>
+</div>
+</div>
+<div class="rfeedback">
+<strong>Evaluator note:</strong> Candidate correctly identified DPDPA 72-hour notification — strong regulatory awareness. However the initial communication is a little flat: missed the "immediate asks" structure that senior IR calls use. Under pressure, a candidate who can structure a stakeholder update in 60 seconds saves hours. This is trainable.
+</div>
+</div>
+
+<!-- Q4 -->
+<div class="rqa">
+<div class="rqa-h">
+<span class="rqn">Question 4 of 5 · Root Cause (adaptive follow-up)</span>
+<div class="rqscore">
+<span class="rqscore-chip good">Tech 8.5</span>
+<span class="rqscore-chip good">Comm 7.5</span>
+<span class="rqscore-chip mid">Dec 7.0</span>
+</div>
+</div>
+<div class="rqt">Forensics reveal the Lambda's environment variable <code>DB_CONN_STRING</code> was exposed via a public GitHub commit 3 months ago. How did that lead to this incident, and what single control would have blocked it?</div>
+<div class="rans-wrap">
+<div class="rans">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg>Candidate answer</div>
+<div class="rans-t">Attacker scraped the env var from the public GitHub commit, used it to hit Secrets Manager via whatever scope the leaked IAM creds gave, then escalated through secrets:* to grab additional keys and used s3:* to dump the bucket. One control: short-lived credentials via IRSA or IAM Roles Anywhere, so a 3-month-old leaked credential would have already expired. A secrets scanner on commits is the second-best option but only catches it at push time.</div>
+</div>
+<div class="rans model">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Model answer</div>
+<div class="rans-t">Attack chain: (1) public commit exposed a long-lived IAM access key embedded in the connection string. (2) Attacker assumed privileges via that key. (3) Used secrets:* to pull the RDS master creds. (4) Used s3:* to read customer-pii-prod. Single most effective control: eliminate long-lived credentials — use IRSA for Lambda or federate via OIDC. A leaked credential is only dangerous if it's still valid when discovered. Secrets scanning on commits is complementary but reactive.</div>
+</div>
+</div>
+<div class="rfeedback">
+<strong>Evaluator note:</strong> Strong technical chain. Candidate correctly prioritized short-lived credentials over secrets scanning — this is senior-level judgment. Minor deduction on decision-making because the candidate didn't address that the wide IAM role is the enabler even with short-lived credentials; IRSA alone doesn't fix over-permissioning. Would be a perfect answer if the candidate had named both controls as necessary.
+</div>
+</div>
+
+<!-- Q5 -->
+<div class="rqa">
+<div class="rqa-h">
+<span class="rqn">Question 5 of 5 · Prioritization (adaptive follow-up)</span>
+<div class="rqscore">
+<span class="rqscore-chip good">Tech 8.0</span>
+<span class="rqscore-chip good">Comm 7.5</span>
+<span class="rqscore-chip good">Dec 7.0</span>
+</div>
+</div>
+<div class="rqt">You have 5 days of senior engineer time to harden this architecture against a repeat. Rank the top three changes in order of priority.</div>
+<div class="rans-wrap">
+<div class="rans">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/><path d="M4 21v-2a4 4 0 014-4h8a4 4 0 014 4v2" stroke="currentColor" stroke-width="2"/></svg>Candidate answer</div>
+<div class="rans-t">1. Migrate all Lambdas to OIDC federation — kills long-lived keys as a class of attack. 2. Scope every IAM role to specific resources — replace s3:* with bucket ARN, secrets:* with individual secret ARNs. Highest value per hour. 3. Egress allow-list on Lambdas — block connections to non-approved IPs by default. Each is independently valuable. Order matters because IRSA requires the most platform work.</div>
+</div>
+<div class="rans model">
+<div class="rans-l"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Model answer</div>
+<div class="rans-t">1. IAM right-sizing — every role scoped to specific resources. This is the highest ROI per engineer-hour. 2. Short-lived credentials via OIDC federation — removes the entire class of leaked-key attacks. 3. VPC egress control with allow-listing + AWS Network Firewall — detects and blocks outbound to unknown destinations. Optional 4th if time: automated secrets-scanning on all pushes to defense-in-depth the above.</div>
+</div>
+</div>
+<div class="rfeedback">
+<strong>Evaluator note:</strong> The candidate's ordering is defensible — IRSA first is a valid call if the org already has the OIDC infrastructure. Model answer puts IAM right-sizing first because it ships faster in most environments. Both answers would be accepted by a senior interviewer. Clear explanation of trade-offs earned the point.
+</div>
+</div>
+</div>
+
+<!-- ===== SECTION 4: RADAR ===== -->
+<div class="rsec">
+<div class="rsec-h">
+<span class="eyebrow">§4 · Sub-skill radar</span>
+<h2>Where Priya is strong and where she can grow</h2>
+</div>
+<div class="rradar-wrap">
+<svg class="rradar-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+<!-- grid -->
+<g fill="none" stroke="#e7e5eb" stroke-width="1">
+<polygon points="150,40 245,100 215,215 85,215 55,100"/>
+<polygon points="150,68 223,116 200,202 100,202 77,116"/>
+<polygon points="150,96 201,132 185,189 115,189 99,132"/>
+<polygon points="150,124 179,148 170,176 130,176 121,148"/>
+</g>
+<!-- axes -->
+<g stroke="#d4d1d9" stroke-width="1">
+<line x1="150" y1="150" x2="150" y2="40"/>
+<line x1="150" y1="150" x2="245" y2="100"/>
+<line x1="150" y1="150" x2="215" y2="215"/>
+<line x1="150" y1="150" x2="85" y2="215"/>
+<line x1="150" y1="150" x2="55" y2="100"/>
+</g>
+<!-- candidate shape (values shown below) -->
+<polygon points="150,62 229,110 200,205 100,200 70,110" fill="rgba(124,58,237,0.15)" stroke="#7c3aed" stroke-width="2"/>
+<!-- value dots -->
+<circle cx="150" cy="62" r="4" fill="#7c3aed"/>
+<circle cx="229" cy="110" r="4" fill="#7c3aed"/>
+<circle cx="200" cy="205" r="4" fill="#7c3aed"/>
+<circle cx="100" cy="200" r="4" fill="#7c3aed"/>
+<circle cx="70" cy="110" r="4" fill="#7c3aed"/>
+<!-- labels -->
+<text x="150" y="30" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#0f0a1a">IAM</text>
+<text x="260" y="103" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#0f0a1a">Detection</text>
+<text x="215" y="232" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#0f0a1a">Remediation</text>
+<text x="85" y="232" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#0f0a1a">Architecture</text>
+<text x="40" y="103" text-anchor="middle" font-family="Inter" font-size="11" font-weight="600" fill="#0f0a1a">Communication</text>
+</svg>
+<div class="rradar-legend">
+<div class="rradar-item"><strong>IAM &amp; Identity</strong><span>8.8</span></div>
+<div class="rradar-item"><strong>Detection &amp; Logging</strong><span>8.0</span></div>
+<div class="rradar-item"><strong>Remediation</strong><span>7.5</span></div>
+<div class="rradar-item"><strong>Architecture</strong><span>8.0</span></div>
+<div class="rradar-item"><strong>Communication</strong><span>6.8</span></div>
+</div>
+</div>
+</div>
+
+<!-- ===== SECTION 5: INTEGRITY ===== -->
+<div class="rsec" id="integrity">
+<div class="rsec-h">
+<span class="eyebrow">§5 · Integrity &amp; validation</span>
+<h2>Proof this score is defensible</h2>
+</div>
+<p style="font-size:.9375rem;color:var(--text-2);line-height:1.6;margin-bottom:12px">Every ThreatReady assessment is run under the same six integrity controls. If a score reaches you, all six passed. Any violation invalidates the attempt and returns the candidate to the queue.</p>
+<div class="rintl">
+<div class="rintl-i">
+<svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><strong>Copy-paste disabled</strong> · 0 blocked paste attempts logged</div>
+</div>
+<div class="rintl-i">
+<svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><strong>Forward-only navigation</strong> · no answer revisions after submit</div>
+</div>
+<div class="rintl-i">
+<svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><strong>Random architecture selection</strong> · CS-INT-047 picked from pool of 34</div>
+</div>
+<div class="rintl-i">
+<svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><strong>Adaptive follow-ups</strong> · Q2-Q5 generated live from previous answers</div>
+</div>
+<div class="rintl-i">
+<svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><strong>Continuous timer</strong> · no pause used, no suspicious idle windows</div>
+</div>
+<div class="rintl-i">
+<svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><strong>Rubric-based AI evaluation</strong> · Anthropic Claude API · <a href="rubric.html">rubric</a></div>
+</div>
+</div>
+<div class="raudit">
+<strong>Audit trail (excerpt)</strong>
+<div class="raudit-row"><span>Session ID</span><span>trs_01HQWX93Y2N6K4TBVF5ECPD8YA</span></div>
+<div class="raudit-row"><span>Scenario ID</span><span>CS-INT-047</span></div>
+<div class="raudit-row"><span>Started</span><span>2026-04-18T14:04:52+05:30</span></div>
+<div class="raudit-row"><span>Completed</span><span>2026-04-18T14:32:10+05:30</span></div>
+<div class="raudit-row"><span>Evaluation model</span><span>claude-sonnet-4 via Anthropic API</span></div>
+<div class="raudit-row"><span>Rubric version</span><span>v3.2 (published 2026-03-14)</span></div>
+<div class="raudit-row"><span>Integrity violations</span><span>0</span></div>
+</div>
+</div>
+
+<!-- ===== SECTION 6: RECOMMENDATION ===== -->
+<div class="rfin">
+<div class="rsec-h" style="padding-bottom:0;border:none;margin-bottom:12px">
+<span class="eyebrow" style="color:var(--primary)">§6 · Hiring signal</span>
+<h2>Recommendation &amp; summary</h2>
+</div>
+
+<div class="rfin-rec">
+<div class="rfin-rec-i">
+<svg viewBox="0 0 24 24" fill="none"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+<div class="rfin-rec-t">
+<strong>Recommended to advance to the next round</strong>
+<span>Score of 78/100 is in the top 23% of Cloud Security · Intermediate candidates. No integrity concerns.</span>
+</div>
+</div>
+
+<p class="rfin-s">Priya demonstrates senior-level <strong>IAM judgment</strong> — she correctly distinguished policy replacement from role deletion, caught the forensic-trail implication, and prioritized short-lived credentials over secrets scanning when asked about root cause. Her technical reasoning across the 5 adaptive questions is consistent and defensible. <strong>Communication</strong> is the weakest area: her answers are technically accurate but terse. In a 60-second stakeholder-update scenario, she lost points on structure (she had the content but didn't lead with severity + current state + asks). This is a trainable gap.</p>
+
+<div class="rfin-split">
+<div class="rfin-col strong">
+<h4>Strengths</h4>
+<ul>
+<li>IAM reasoning is senior-level</li>
+<li>Forensic awareness under time pressure</li>
+<li>DPDPA/GDPR regulatory knowledge</li>
+<li>Trade-off thinking across controls</li>
+</ul>
+</div>
+<div class="rfin-col growth">
+<h4>Growth areas</h4>
+<ul>
+<li>Stakeholder communication structure</li>
+<li>Explicit framing of "immediate asks" under pressure</li>
+<li>Catching compounding controls (IRSA + scope)</li>
+</ul>
+</div>
+</div>
+
+<p class="rfin-s" style="margin-top:20px"><strong>Suggested interview focus:</strong> Behavioral questions on past incident communication, and a live whiteboard on designing the hardened architecture from Q5. Her scoring suggests she will perform well on design whiteboards and less strongly on executive-presence moments — shape your loop accordingly.</p>
+
+<div class="ractions">
+<a href="pilot.html" class="btn btn-primary">Start your free pilot</a>
+<a href="rubric.html" class="btn btn-secondary">Read the scoring rubric</a>
+</div>
+</div>
+
+<!-- footer note -->
+<div class="raudit" style="text-align:center">
+<strong>About this sample</strong>
+<p style="color:var(--text-2);font-size:.8125rem;line-height:1.6;margin:0">Priya Ramanathan, Northwind Security, and the specific answers above are fictional. The architecture (CS-INT-047), the MITRE ATT&amp;CK mapping, the scoring rubric, the integrity controls, and the report format are real — this is exactly what your hiring team receives when a candidate completes a ThreatReady assessment.</p>
+</div>
+
+</div>
+
+<footer class="lft">
+<div class="lft-c">
+<a href="index.html" class="logo">
+<span class="logo-i"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 L20 6 V13 C20 17 16.5 20 12 21 C7.5 20 4 17 4 13 V6 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+ThreatReady<span class="dot">.</span>io
+</a>
+<ul class="lft-l">
+<li><a href="privacy.html">Privacy</a></li>
+<li><a href="terms.html">Terms</a></li>
+<li><a href="security.html">Security</a></li>
+<li><a href="rubric.html">Scoring Rubric</a></li>
+<li><a href="report-sample.html">Sample Report</a></li>
+<li><a href="dpa.html">DPA</a></li>
+</ul>
+</div>
+<div class="aprod"><span>A PRODUCT OF</span><a href="https://aerovanttech.com/" target="_blank" rel="noopener">AEROVANT TECHNOLOGIES<svg viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></div><div class="lft-bot">&copy; 2026 <a href="https://aerovanttech.com/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Aerovant Technologies Pvt. Ltd.</a> All rights reserved.</div>
+</footer>
+
+<script>
+(function(){var t=document.getElementById('themeTog');if(!t)return;t.addEventListener('click',function(){var c=document.documentElement.getAttribute('data-theme')||'light';var n=c==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('tr-theme',n);}catch(e){}});})();
+</script>
+
+<script>
+/* Smart back link — remember where the visitor came from.
+   Priority:  ?from=<id>  >  referrer hash  >  plain index.html  */
+(function(){
+  var back = document.querySelector('a.back');
+  if(!back) return;
+  var target = 'index.html';
+  var label = 'Back to home';
+  try{
+    var params = new URLSearchParams(location.search);
+    var from = params.get('from');
+    if(from && /^[a-z0-9_-]+$/i.test(from)){
+      target = 'index.html#' + from;
+      label = 'Back to site';
+    } else if(document.referrer){
+      var r = new URL(document.referrer, location.href);
+      if(r.origin === location.origin && (r.pathname.endsWith('/index.html') || r.pathname === '/' || r.pathname === '')){
+        if(r.hash){
+          target = 'index.html' + r.hash;
+          label = 'Back to site';
+        }
+      }
+    }
+  }catch(e){}
+  // only update href (keep the arrow SVG + text intact)
+  back.setAttribute('href', target);
+  // update the trailing text node after the SVG
+  var tn = null;
+  back.childNodes.forEach(function(n){ if(n.nodeType === 3 && n.nodeValue.trim()) tn = n; });
+  if(tn) tn.nodeValue = label;
+})();
+</script>
+</body>
+</html>
